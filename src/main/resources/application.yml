@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: stackFlow
+  datasuore:
+    url: jdbc:oracle:thin:@127.0.0.1:1521/XEPDB1
+    driver-class-name: oracle.jdbc.driver.OracleDriver
+    username: HOSPITAL
+    PASSWORD: oracle
+
+server:
+   port: 8010
+   
+mybatis:
+  configuration:
+    jdbc-type-for-null: null
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true 
+jwt:
+  secret: +241+8sOxm5f6pzDm+dkXSoBqKDHYJKhYFqrLYlwIKw=
