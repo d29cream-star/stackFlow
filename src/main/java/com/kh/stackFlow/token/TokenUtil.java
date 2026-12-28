@@ -1,18 +1,53 @@
 package com.kh.stackFlow.token;
 
-import lombok.Builder;
-import lombok.Value;
+import java.sql.Date;
+import java.time.Duration;
+import java.time.Instant;
+import java.util.Base64;
 
-@Value("${jwt.secret}")
-@Builder
+import javax.crypto.SecretKey;
+
+import org.springframework.beans.factory.annotation.Value;
+
+import com.kh.stackFlow.auth.model.vo.CustomUserDetails;
+
+import jakarta.annotation.PostConstruct;
+
+
 public class TokenUtil {
 
-	private String accessToken;
-	private String refreshToken;
+	@Value("${jwt.secret}")
+	private String secretKey;
+	private SecretKey key;
 	
-	
-	public static TokenUtil createAccessToken() {
+	@PostConstruct
+	public void init() {
+		byte[] arr = Base64.getDecoder().decode(secretKey);
+		this.key = Keys.hmacShacKeyFor(arr);
 		
+	}
+	public String AccessToken(CustomUserDetails cud) {
+		return createToken(cud, Duration.ofMinutes(15));
+	}
+	public String refreshToken(CustomUserDetails cud) {
+		return createToken(cud, Duration.ofDays(1));
+	}
+	private String createToken(CustomUserDetails cud, Duration duration) {
+		Instant now = Instant.now();
+		return Jwts.builder()
+				   .subject(cud.getMemberId())
+				   .issuedAt(Date.from(now))
+				   .expiration(Date.from(now.plus(duration)))
+				   .claim("memberName", cud.getMemberName())
+				   .signWith(key)
+				   .compact();
+	}
+	private Claims parseJwt(String token) {
+		return Jwts.parser()
+				   .verifyWith(key)
+				   .build()
+				   .parseSignedClaims(token)
+				   .getPayload();
 	}
 	
 }

@@ -1,12 +1,18 @@
 package com.kh.stackFlow.member.controller;
 
+import java.util.Map;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.kh.stackFlow.auth.model.vo.CustomUserDetails;
 import com.kh.stackFlow.member.model.dto.MemberRequestDto;
 import com.kh.stackFlow.member.service.MemberService;
 
@@ -25,6 +31,18 @@ public class MemberController {
 		memberService.insertMember(mrd);
 		return ResponseEntity.status(HttpStatus.CREATED).build();
 	}
-
+	@GetMapping("/me")
+	public ResponseEntity<?> me(@AuthenticationPrincipal CustomUserDetails cud){
+		return ResponseEntity.ok(Map.of("memberId", cud.getMemberId(),
+										"memberName", cud.getMemberName(),
+										"role", cud.getAuthorities().iterator().next().getAuthority()));
+	}
+	@PatchMapping
+	public ResponseEntity<?> changePassword(){
+		memberService.changePassword();
+		return ResponseEntity.ok().build();	
+	}
+	@PatchMapping("/role")
+	public ResponseEntity<?> changeRole()
 	
 }

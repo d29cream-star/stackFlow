@@ -1,4 +1,4 @@
-package com.kh.stackFlow.auth.modle.dto;
+package com.kh.stackFlow.auth.model.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
@@ -25,4 +25,6 @@ public class AuthRequestDto {
 	@Size(min=4, max=10, message="4-10글자 입력 가능합니다.")
 	@NotBlank(message="필수 입력사항입니다.")
 	private String memberPwd;
+	
+
 }

@@ -4,6 +4,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.kh.stackFlow.auth.model.vo.CustomUserDetails;
 import com.kh.stackFlow.exception.DuplicateMemberIdException;
 import com.kh.stackFlow.exception.FailInsertException;
 import com.kh.stackFlow.member.model.dao.MemberMapper;
@@ -32,7 +33,10 @@ public class MemberService {
 		}
 		
 	}
-	
+	@Transactional
+	public void changePassword() {
+		
+	}
 	
 
 }
