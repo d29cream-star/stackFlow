@@ -35,9 +35,20 @@
   		UPDATE
   			   STACK_MEMBER
   		   SET
-  		       MEMBER_PWD = #{memberPwd}
+  		       MEMBER_PWD = #{newPassword}
   		 WHERE
-  		 	   MEMBER_ID = #{memberId}
+  		 	   MEMBER_ID = #{username}
+  		   AND
+  		   	   STATUS = 'N'
+  
+  </update>
+  <update id="deleteByPassword">
+  		UPDATE
+  			   STACK_MEMBER
+  		   SET
+  		       STATUS = 'Y'
+  		 WHERE
+  		 	   MEMBER_ID = #{username}
   		   AND
   		   	   STATUS = 'N'
   

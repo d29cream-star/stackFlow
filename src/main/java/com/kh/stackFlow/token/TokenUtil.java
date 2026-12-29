@@ -38,7 +38,7 @@ public class TokenUtil {
 	private String createToken(CustomUserDetails cud, Duration duration) {
 		Instant now = Instant.now();
 		return Jwts.builder()
-				   .subject(cud.getMemberId())
+				   .subject(cud.getUsername())
 				   .issuedAt(Date.from(now))
 				   .expiration(Date.from(now.plus(duration)))
 				   .claim("memberName", cud.getMemberName())

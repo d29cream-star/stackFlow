@@ -9,19 +9,17 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
-@Setter
+
 @Getter
-@AllArgsConstructor
+@Setter
 @NoArgsConstructor
+@AllArgsConstructor
 @ToString
 @Builder
-public class MemberResponseDto {
-	@NotBlank(message="필수 입력사항입니다.")
+public class PasswordDto {
+
 	@Pattern(regexp="^/[0-9a-zA-Z]*$/&", message="영어 숫자만 입력가능합니다.")
 	@Size(min=4, max=10, message="4-10글자 입력 가능합니다.")
-	private String memberId;
-	@Size(min=4, max=10, message="4-10글자 입력 가능합니다.")
 	@NotBlank(message="필수 입력사항입니다.")
-	private String memberName;
-	
+	private String memberPwd;
 }

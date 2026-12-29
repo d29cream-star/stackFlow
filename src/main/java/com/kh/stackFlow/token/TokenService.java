@@ -16,8 +16,5 @@ public class TokenService {
 	public Map<String, String> getTokens(CustomUserDetails cud){
 		return Map.of("accessToken", tokenUtil.AccessToken(cud),
 				      "refreshToken", tokenUtil.refreshToken(cud));
-					
 	}
-	
-
 }

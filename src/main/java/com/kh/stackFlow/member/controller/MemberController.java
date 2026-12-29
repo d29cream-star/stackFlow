@@ -5,6 +5,7 @@ import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.kh.stackFlow.auth.model.vo.CustomUserDetails;
 import com.kh.stackFlow.member.model.dto.MemberRequestDto;
+import com.kh.stackFlow.member.model.dto.PasswordDto;
 import com.kh.stackFlow.member.model.dto.UpdatePasswordDto;
 import com.kh.stackFlow.member.model.service.MemberService;
 
@@ -34,19 +36,23 @@ public class MemberController {
 	}
 	@GetMapping("/me")
 	public ResponseEntity<?> me(@AuthenticationPrincipal CustomUserDetails cud){
-		return ResponseEntity.ok(Map.of("memberId", cud.getMemberId(),
+		return ResponseEntity.ok(Map.of("memberId", cud.getUsername(),
 										"memberName", cud.getMemberName(),
 										"role", cud.getAuthorities().iterator().next().getAuthority()));
 	}
 	@PatchMapping
-	public ResponseEntity<?> changePassword(@AuthenticationPrincipal CustomUserDetails cud,
+	public ResponseEntity<Void> changePassword(@AuthenticationPrincipal CustomUserDetails cud,
 											@Valid @RequestBody UpdatePasswordDto upd){
 		memberService.changePassword(cud, upd);
 		return ResponseEntity.ok().build();
 	}
-	@PatchMapping("/role")
-	public ResponseEntity<?> changeRole(@AuthenticationPrincipal CustomUserDetails cud){
-		return null;
+
+	@DeleteMapping
+	public ResponseEntity<Void> deleteByPassword(@AuthenticationPrincipal CustomUserDetails cud,
+												@Valid @RequestBody PasswordDto password){
+		memberService.deleteByPassword(cud, password);
+		return ResponseEntity.noContent().build();
 	}
+	
 	
 }

@@ -7,7 +7,19 @@
   
   <select id="login">
   		SELECT
-  		  
+  		       MEMBER_NO
+  		     , MEMBER_ID  
+  		     , MEMBER_PWD
+  		     , MEMBER_NAME
+  		     , ROLE
+  		     , STATUS
+  		     , CREATED_DATE
+  		  FROM
+  		  	  STACK_TABLE
+  		 WHERE
+  		      STATUS = 'N'
+  		   AND
+  		      MEMBER_ID = #{username}
   		      
   </select>
  

@@ -23,6 +23,7 @@ public class Member {
 	                 .memberId(memberId)
 	                 .memberPwd(memberPwd)
 	                 .memberName(memberName)
+	                 .role("LEVEL1")
 	                 .build();
 }
 }
