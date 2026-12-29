@@ -14,7 +14,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.kh.stackFlow.auth.model.vo.CustomUserDetails;
 import com.kh.stackFlow.member.model.dto.MemberRequestDto;
-import com.kh.stackFlow.member.service.MemberService;
+import com.kh.stackFlow.member.model.dto.UpdatePasswordDto;
+import com.kh.stackFlow.member.model.service.MemberService;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -38,11 +39,14 @@ public class MemberController {
 										"role", cud.getAuthorities().iterator().next().getAuthority()));
 	}
 	@PatchMapping
-	public ResponseEntity<?> changePassword(){
-		memberService.changePassword();
-		return ResponseEntity.ok().build();	
+	public ResponseEntity<?> changePassword(@AuthenticationPrincipal CustomUserDetails cud,
+											@Valid @RequestBody UpdatePasswordDto upd){
+		memberService.changePassword(cud, upd);
+		return ResponseEntity.ok().build();
 	}
 	@PatchMapping("/role")
-	public ResponseEntity<?> changeRole()
+	public ResponseEntity<?> changeRole(@AuthenticationPrincipal CustomUserDetails cud){
+		return null;
+	}
 	
 }

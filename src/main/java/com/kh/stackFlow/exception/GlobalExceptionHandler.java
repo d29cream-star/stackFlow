@@ -8,7 +8,8 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 public class GlobalExceptionHandler {
 
 	@ExceptionHandler(BusinessException.class)
-	public ResponseEntity<?> handleException(BusinessException e){
-		return ResponseEntity.badRequest().body(new ErrorResponse().notFound());
+	public ResponseEntity<ErrorResponse<Void>> handleException(BusinessException e){
+		return ResponseEntity.badRequest()
+							 .body(ErrorResponse.error());
 	}
 }

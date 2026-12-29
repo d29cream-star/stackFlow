@@ -22,4 +22,16 @@ public class CustomUserDetails {
 	private Date createdDate;
 	private Collection<? extends GrantedAuthority> authorities;
 	
+	public CustomUserDetails from(Long memberNo, String memberId, String memberPwd, 
+								  String memberName, String role, String status,
+								  Date createdDate, Collection<? extends GrantedAuthority> authorities) {
+		return CustomUserDetails.builder()
+				                .memberNo(memberNo)
+				                .memberId(memberId)
+				                .memberPwd(memberPwd)
+				                .memberName(memberName)
+				                .role(role)
+				                .build();
+	}
+	
 }

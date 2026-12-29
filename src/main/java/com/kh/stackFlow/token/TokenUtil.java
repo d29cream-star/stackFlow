@@ -11,6 +11,9 @@ import org.springframework.beans.factory.annotation.Value;
 
 import com.kh.stackFlow.auth.model.vo.CustomUserDetails;
 
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.security.Keys;
 import jakarta.annotation.PostConstruct;
 
 
@@ -23,7 +26,7 @@ public class TokenUtil {
 	@PostConstruct
 	public void init() {
 		byte[] arr = Base64.getDecoder().decode(secretKey);
-		this.key = Keys.hmacShacKeyFor(arr);
+		this.key = Keys.hmacShaKeyFor(arr);
 		
 	}
 	public String AccessToken(CustomUserDetails cud) {
@@ -42,7 +45,7 @@ public class TokenUtil {
 				   .signWith(key)
 				   .compact();
 	}
-	private Claims parseJwt(String token) {
+	public Claims parseJwt(String token) {
 		return Jwts.parser()
 				   .verifyWith(key)
 				   .build()
