@@ -23,7 +23,7 @@ public class Member {
 	                 .memberId(memberId)
 	                 .memberPwd(memberPwd)
 	                 .memberName(memberName)
-	                 .role("LEVEL1")
+	                 .role("ROLE_LEVEL1")
 	                 .build();
 }
 }
