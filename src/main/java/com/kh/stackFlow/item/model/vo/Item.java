@@ -2,6 +2,8 @@ package com.kh.stackFlow.item.model.vo;
 
 import java.sql.Date;
 
+import com.kh.stackFlow.item.model.dto.ItemRequestDto;
+
 import lombok.Builder;
 import lombok.Value;
 
@@ -19,17 +21,12 @@ public class Item {
 	private Date createdDate;
 	
 	
-	public static Item create(Long itemNo, String itemCode, String itemName, String specification,
-			String uom, String status, Long createdBy,Date createdDate) {
+	public static Item of(ItemRequestDto ird) {
 		return Item.builder()
-				   .itemNo(itemNo)
-				   .itemCode(itemCode)
-				   .itemName(itemName)
-				   .specification(specification)
-				   .uom(uom)
-				   .status(status)
-				   .createdBy(createdBy)
-				   .createdDate(createdDate)
+				   .itemCode(ird.getItemCode())
+				   .itemName(ird.getItemName())
+				   .specification(ird.getSpecification())
+				   .uom(ird.getUom())
 				   .build();
 	}
 }

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+  
+  <mapper namespace="com.kh.stackFlow.item.model.dao.ItemMapper">
+  
+  <insert id="save"
+  		  parameterType="com.kh.stackFlow.item.model.vo.Item">
+  	INSERT
+  	  INTO
+  	       STACK_ITEM
+  	       (
+  	       ITEM_NO
+  	     , ITEM_CODE
+  	     , ITEM_NAME
+  	     , SPECIFICATION
+  	     , UOM
+  	      )
+  	VALUES
+  	       (  
+  	       SEQ_NSI.NEXTVAL
+  	     , #{itemCode}
+  	     , #{itemName}
+  	     , #{specification}
+  	     , #{uom}   
+  	       
+  	       )
+  </insert>
+  <select id="findAll"
+  		  resultType="com.kh.stackFlow.item.model.dto.ItemResponseDto">
+   SELECT
+         ITEM_NO
+       , ITEM_CODE
+       , ITEM_NAME
+       , SPECTIFICATION
+       , UOM
+	   , CREATED_BY
+	   , CREATED_DATE
+  	 FROM
+  	     STACK_ITEM
+   WHERE 
+   		 STATS = 'N'
+   ORDER
+      BY
+         ITEM_NAME
+  OFFSET
+         #{offset} ROW FETCH NEXT #{size} ROWS ONLY  
+  
+  </select>
+  
+  <update id="updateByItemCode"
+  		  parameterType="com.kh.stackFlow.item.model.dto.UpdateItemDto">
+	UPDATE
+	      STACK_ITEM
+	   SET
+	      ITEM_NAME = #{itemName}
+	 WHRER
+	      STATUS = 'N'
+	   AND
+	      ITEM_CODE = #{itemCode}
+  
+  </update>
+  <update id="deleteByItemCode">
+  
+  	UPDATE
+	      STACK_ITEM
+	   SET
+	      STATUE = 'Y'
+	 WHRER
+	      STATUS = 'N'
+	   AND
+	      ITEM_CODE = #{itemCode}
+  
+  
+  
+  </update>
+  
+  </mapper>
