@@ -8,6 +8,7 @@ import java.util.Base64;
 import javax.crypto.SecretKey;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
 
 import com.kh.stackFlow.auth.model.vo.CustomUserDetails;
 
@@ -16,7 +17,7 @@ import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import jakarta.annotation.PostConstruct;
 
-
+@Component
 public class TokenUtil {
 
 	@Value("${jwt.secret}")

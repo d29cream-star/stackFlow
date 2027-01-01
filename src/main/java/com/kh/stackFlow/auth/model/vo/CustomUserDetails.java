@@ -19,18 +19,18 @@ public class CustomUserDetails implements UserDetails{
 	private String username;
 	private String password;
 	private String memberName;
-	private String role;
 	private String status;
 	private Date createdDate;
 	private Collection<? extends GrantedAuthority> authorities;
 
+	/*
 	public static CustomUserDetails from(Long memberNo, String username, String password, String memberName,
-			String role, String status, Date createdDate) {
+		 String status, Date createdDate, Collection<? extends GrantedAuthority> authorities) {
 
 		return CustomUserDetails.builder().memberNo(memberNo).username(username).password(password)
-				.memberName(memberName).role(role).status(status).createdDate(createdDate)
-				.authorities(List.of(new SimpleGrantedAuthority(role))).build();
-	}
+				.memberName(memberName).status(status).createdDate(createdDate)
+				.authorities.iterator().next().getAuthority("LEVEL1").build();
+	}*/
 
 
 }

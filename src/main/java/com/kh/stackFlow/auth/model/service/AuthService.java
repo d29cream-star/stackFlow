@@ -15,31 +15,34 @@ import com.kh.stackFlow.exception.CustomAuthenticationException;
 import com.kh.stackFlow.token.TokenService;
 
 import lombok.RequiredArgsConstructor;
-
+import lombok.extern.slf4j.Slf4j;
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class AuthService {
 
-	private AuthenticationManager authenticationManager;
-	private TokenService tokenService;
+	private final AuthenticationManager authenticationManager;
+	private final TokenService tokenService;
 	
 	public AuthResponseDto login(AuthRequestDto ard) {
-	Authentication auth = null;
+		Authentication auth = null;
+		try{
+			auth = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(ard.getMemberId(), ard.getMemberPwd()));
+		}catch(AuthenticationException e) {
+			e.printStackTrace();
+			throw new CustomAuthenticationException("아이디 또는 비밀번호가 일치하지 않습니다.");
+		}
+		
+		CustomUserDetails user = (CustomUserDetails)auth.getPrincipal();
+		log.info("로그인에 성공한 회원의 아이디 : {}, 이름 : {}", user.getUsername(), user.getMemberName());
 	
-	try{
-		authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(ard.getMemberId(), ard.getMemberPwd()));
-	}catch(AuthenticationException e) {
-		e.printStackTrace();
-		throw new CustomAuthenticationException("아이디 또는 비밀번호가 일치하지 않습니다.");
-	}
-	
-	CustomUserDetails user = (CustomUserDetails)auth.getPrincipal();
-	Map<String, String> tokens = tokenService.getTokens(user);
-	return AuthResponseDto.create(user.getUsername()
-			                    , user.getMemberName()
-			                    , user.getAuthorities().iterator().next().getAuthority() 
-			                    , tokens.get("accessToken")
-			                    , tokens.get("refreshToken"));
+		
+		Map<String, String> tokens = tokenService.getTokens(user);
+		return AuthResponseDto.create(user.getUsername()
+				                    , user.getMemberName()
+				                    , user.getAuthorities().iterator().next().getAuthority() 
+				                    , tokens.get("accessToken")
+				                    , tokens.get("refreshToken"));
 	
 	}
 

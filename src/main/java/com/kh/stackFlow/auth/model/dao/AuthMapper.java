@@ -9,7 +9,7 @@ import com.kh.stackFlow.member.model.vo.Member;
 @Mapper
 public interface AuthMapper {
 
-	Optional<Member>loadUser(String username);
+	Optional<Member> login(String username);
 
 	
 }

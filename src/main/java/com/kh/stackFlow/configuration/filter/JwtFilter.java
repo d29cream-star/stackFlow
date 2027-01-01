@@ -32,14 +32,16 @@ public class JwtFilter extends OncePerRequestFilter{
 	
 	@Override
 	protected boolean shouldNotFilter(HttpServletRequest request) throws ServletException {
-		return request.getRequestURI().equals("/api/auth/login") ||
+		return request.getRequestURI().equals("/api/members/login") ||
 			   ("POST".equals(request.getMethod()) && 
 			   request.getRequestURI().equals("/api/members"));
+
 	}
 
 	@Override
 	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
 			throws ServletException, IOException {
+
 		String authorization = request.getHeader(HttpHeaders.AUTHORIZATION);
 		
 		if(authorization == null || !authorization.startsWith("Bearer")) {

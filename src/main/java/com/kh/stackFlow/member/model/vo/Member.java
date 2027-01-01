@@ -17,13 +17,12 @@ public class Member {
 	private String status;
 	private Date createdDate;
 
-
 	public static Member create(String memberId, String memberPwd, String memberName) {
 		return Member.builder()
 	                 .memberId(memberId)
 	                 .memberPwd(memberPwd)
 	                 .memberName(memberName)
-	                 .role("ROLE_LEVEL1")
+		             .role("LEVEL1")
 	                 .build();
 }
 }

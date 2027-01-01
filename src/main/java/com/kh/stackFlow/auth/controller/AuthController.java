@@ -12,7 +12,9 @@ import com.kh.stackFlow.auth.model.service.AuthService;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/members")
@@ -22,7 +24,6 @@ public class AuthController {
 	
 	@PostMapping("/login")
 	public ResponseEntity<AuthResponseDto> login(@Valid @RequestBody AuthRequestDto ard){
-		AuthResponseDto result = authService.login(ard);
-		return ResponseEntity.ok(result);
+		return ResponseEntity.ok(authService.login(ard));
 	}
 }

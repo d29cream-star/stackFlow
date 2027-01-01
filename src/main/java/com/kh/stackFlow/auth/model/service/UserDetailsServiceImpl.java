@@ -1,5 +1,7 @@
 package com.kh.stackFlow.auth.model.service;
+import java.util.List;
 
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -20,10 +22,17 @@ public class UserDetailsServiceImpl implements UserDetailsService {
 	@Override
 	public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
 		
-		Member user = authMapper.loadUser(username).orElseThrow(() -> new UsernameNotFoundException("존재하지 않는 회원입니다."));
+		Member user = authMapper.login(username).orElseThrow(() -> new UsernameNotFoundException("존재하지 않는 회원입니다."));
 	
-		return CustomUserDetails.from(user.getMemberNo(), user.getMemberId(), user.getMemberPwd(), user.getMemberName(),
-				user.getRole(), user.getStatus(), user.getCreatedDate());
-	}
+		return CustomUserDetails.builder()
+				                .username(user.getMemberId())
+				                .password(user.getMemberPwd())
+				                .memberName(user.getMemberName())
+				                .status(user.getStatus())
+				                .createdDate(user.getCreatedDate())
+				                .authorities(List.of(new SimpleGrantedAuthority(user.getRole())))
+				                .build();
+
 
 }
+	}

@@ -18,10 +18,10 @@ import lombok.ToString;
 @Builder
 public class AuthRequestDto {
 	@NotBlank(message="필수 입력사항입니다.")
-	@Pattern(regexp="^/[0-9a-zA-Z]*$/&", message="영어 숫자만 입력가능합니다.")
+	@Pattern(regexp="^[0-9a-zA-Z]+$", message="영어 숫자만 입력가능합니다.")
 	@Size(min=4, max=10, message="4-10글자 입력 가능합니다.")
 	private String memberId;
-	@Pattern(regexp="^/[0-9a-zA-Z]*$/&", message="영어 숫자만 입력가능합니다.")
+	@Pattern(regexp="^[0-9a-zA-Z]+$", message="영어 숫자만 입력가능합니다.")
 	@Size(min=4, max=10, message="4-10글자 입력 가능합니다.")
 	@NotBlank(message="필수 입력사항입니다.")
 	private String memberPwd;

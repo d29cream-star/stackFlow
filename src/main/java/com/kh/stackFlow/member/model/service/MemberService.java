@@ -28,42 +28,47 @@ public class MemberService {
 	@Transactional
 	public void insertMember(MemberRequestDto mrd) {
 		int count = memberMapper.findMemberId(mrd.getMemberId());
-		if(count > 1) {
+		if (count > 0) {
 			throw new DuplicateMemberIdException("중복된 아이디 입니다.");
+		} else {
+
+			Member m = Member.create(mrd.getMemberId(), passwordEncoder.encode(mrd.getMemberPwd()),
+					mrd.getMemberName());
+			int result = memberMapper.insertMember(m);
+			if (result < 1) {
+				throw new FailInsertException("회원가입에 실패했습니다.");
+			}
 		}
-		Member m = Member.create(mrd.getMemberId(), passwordEncoder.encode(mrd.getMemberPwd()), mrd.getMemberName());
-		int result = memberMapper.insertMember(m);
-		if(result < 1) {
-			throw new FailInsertException("회원가입에 실패했습니다.");
-		}
-		
+
 	}
+
 	@Transactional
 	public void changePassword(CustomUserDetails cud, UpdatePasswordDto upd) {
 		checkPassword(cud, upd.getMemberPwd());
-		
+
 		String newPassword = passwordEncoder.encode(upd.getNewPwd());
-		int result = memberMapper.changePassword(cud.getUsername(), newPassword);    
-		
-		if(result < 1 ) {
+		int result = memberMapper.changePassword(cud.getUsername(), newPassword);
+
+		if (result < 1) {
 			throw new FailUpdateException("변경에 실패했습니다.");
 		}
-		
+
 	}
+
 	@Transactional
 	public void deleteByPassword(CustomUserDetails cud, PasswordDto password) {
 		checkPassword(cud, password.getMemberPwd());
 		int result = memberMapper.deleteByPassword(cud.getUsername());
-		if(result > 1) {
+		if (result > 1) {
 			throw new FailDeleteException("탈퇴에 실패했습니다.");
 		}
-		
+
 	}
+
 	private void checkPassword(CustomUserDetails cud, String memberPwd) {
-		if(!passwordEncoder.matches(memberPwd, cud.getPassword())) {
+		if (!passwordEncoder.matches(memberPwd, cud.getPassword())) {
 			throw new MismatchPasswordException("비밀번호가 일치하지 않습니다.");
 		}
 	}
-	
 
 }

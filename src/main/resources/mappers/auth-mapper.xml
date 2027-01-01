@@ -3,7 +3,7 @@
   PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
   "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
   
-  <mapper namespace="com.kh.stackFlow.auth.model.dto.AuthMapper">
+  <mapper namespace="com.kh.stackFlow.auth.model.dao.AuthMapper">
   
   <select id="login">
   		SELECT
@@ -15,7 +15,7 @@
   		     , STATUS
   		     , CREATED_DATE
   		  FROM
-  		  	  STACK_TABLE
+  		  	  STACK_MEMBER
   		 WHERE
   		      STATUS = 'N'
   		   AND

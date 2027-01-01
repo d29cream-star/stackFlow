@@ -3,7 +3,7 @@
   PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
   "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
   
-  <mapper namespace="com.kh.stackFlow.member.model.dto.MemberMapper">
+  <mapper namespace="com.kh.stackFlow.member.model.dao.MemberMapper">
   
   <select id="findMemberId">
   		SELECT
@@ -18,16 +18,15 @@
   		INSERT
   		  INTO
   		  	  STACK_MEMBER
-  		  	  (
-  		  	  MEMBER_ID
-  		  	 ,MEMBER_PWD
-  		  	 ,MEMBER_NAME		  	  
-  		  	  )
   		VALUES
   			  (
-  			  #{memberId}
-  			 ,#{memberPwd}
-  			 ,#{memberName} 
+  			   SEQ_NSM.NEXTVAL
+  			 , #{memberId}
+  			 , #{memberPwd}
+  			 , #{memberName} 
+  			 , 'LEVEL1'
+  			 , DEFAULT
+  			 , DEFAULT
   			  )
   
   </insert>

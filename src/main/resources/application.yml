@@ -1,19 +1,20 @@
 spring:
   application:
     name: stackFlow
-  datasuore:
-    url: jdbc:oracle:thin:@127.0.0.1:1521/XEPDB1
+  datasource:
+    url: jdbc:oracle:thin:@127.0.0.1:1521/ORCL
     driver-class-name: oracle.jdbc.driver.OracleDriver
-    username: HOSPITAL
-    PASSWORD: oracle
+    username: JOANNA
+    PASSWORD: whdkssk1
 
 server:
-   port: 8010
+   port: 8090
    
 mybatis:
   configuration:
     jdbc-type-for-null: null
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
-    map-underscore-to-camel-case: true 
+    map-underscore-to-camel-case: true
+  mapper-locations: classpath:mappers/*.xml 
 jwt:
   secret: +241+8sOxm5f6pzDm+dkXSoBqKDHYJKhYFqrLYlwIKw=
